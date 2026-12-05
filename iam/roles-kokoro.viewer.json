@@ -1,0 +1,10 @@
+{
+  "name": "roles/kokoro.viewer",
+  "title": "Kokoro Viewer",
+  "description": "Read-only access to Kokoro resources.",
+  "included_permissions": [
+    "resourcemanager.projects.get",
+    "resourcemanager.projects.list"
+  ],
+  "stage": ""
+}

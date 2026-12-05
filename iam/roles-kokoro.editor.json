@@ -1,0 +1,10 @@
+{
+  "name": "roles/kokoro.editor",
+  "title": "Kokoro Editor",
+  "description": "Edit access to Kokoro resources.",
+  "included_permissions": [
+    "resourcemanager.projects.get",
+    "resourcemanager.projects.list"
+  ],
+  "stage": ""
+}

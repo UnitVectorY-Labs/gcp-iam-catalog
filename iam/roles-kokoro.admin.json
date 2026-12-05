@@ -1,0 +1,10 @@
+{
+  "name": "roles/kokoro.admin",
+  "title": "Kokoro Admin",
+  "description": "Full access to Kokoro resources.",
+  "included_permissions": [
+    "resourcemanager.projects.get",
+    "resourcemanager.projects.list"
+  ],
+  "stage": ""
+}

@@ -20,5 +20,5 @@
     "resourcemanager.folders.get",
     "resourcemanager.folders.list"
   ],
-  "stage": "BETA"
+  "stage": "GA"
 }
