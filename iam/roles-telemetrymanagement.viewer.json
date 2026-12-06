@@ -1,0 +1,18 @@
+{
+  "name": "roles/telemetrymanagement.viewer",
+  "title": "Telemetry Management Viewer",
+  "description": "Readonly access to Telemetry Management resources.",
+  "included_permissions": [
+    "resourcemanager.projects.get",
+    "resourcemanager.projects.list",
+    "telemetrymanagement.locations.get",
+    "telemetrymanagement.locations.list",
+    "telemetrymanagement.operations.get",
+    "telemetrymanagement.operations.list",
+    "telemetrymanagement.pipelines.get",
+    "telemetrymanagement.pipelines.list",
+    "telemetrymanagement.routes.get",
+    "telemetrymanagement.routes.list"
+  ],
+  "stage": "BETA"
+}

@@ -1,7 +1,7 @@
 {
   "name": "roles/networkconnectivity.editor",
   "title": "Network Connectivity Editor",
-  "description": "Editor role for Network Connectivity",
+  "description": "Editor role for the Network Connectivity API",
   "included_permissions": [
     "networkconnectivity.gatewayAdvertisedRoutes.create",
     "networkconnectivity.gatewayAdvertisedRoutes.delete",

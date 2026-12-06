@@ -3,8 +3,12 @@
   "title": "Kokoro Editor",
   "description": "Edit access to Kokoro resources.",
   "included_permissions": [
+    "kokoro.builds.create",
+    "kokoro.builds.get",
+    "kokoro.operations.cancel",
+    "kokoro.operations.get",
     "resourcemanager.projects.get",
     "resourcemanager.projects.list"
   ],
-  "stage": ""
+  "stage": "BETA"
 }
