@@ -5,7 +5,9 @@
   "included_permissions": [
     "geminidataanalytics.dataAgents.chat",
     "geminidataanalytics.dataAgents.get",
-    "geminidataanalytics.dataAgents.list"
+    "geminidataanalytics.dataAgents.list",
+    "geminidataanalytics.locations.queryData",
+    "geminidataanalytics.locations.suggestContext"
   ],
   "stage": "GA"
 }

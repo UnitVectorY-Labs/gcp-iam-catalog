@@ -8,5 +8,5 @@
     "universalledger.locations.get",
     "universalledger.locations.list"
   ],
-  "stage": "BETA"
+  "stage": "GA"
 }
