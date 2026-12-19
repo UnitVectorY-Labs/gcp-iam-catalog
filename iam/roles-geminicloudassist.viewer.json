@@ -56,6 +56,8 @@
     "designcenter.spaces.get",
     "designcenter.spaces.getIamPolicy",
     "designcenter.spaces.list",
+    "geminicloudassist.agents.get",
+    "geminicloudassist.agents.list",
     "geminicloudassist.investigationRevisions.get",
     "geminicloudassist.investigationRevisions.list",
     "geminicloudassist.investigations.get",

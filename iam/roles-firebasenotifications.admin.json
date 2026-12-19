@@ -1,7 +1,7 @@
 {
   "name": "roles/firebasenotifications.admin",
-  "title": "Firebase Cloud Messaging Admin",
-  "description": "Full read/write access to Firebase Cloud Messaging resources.",
+  "title": "Firebase Cloud Messaging Admin (Deprecated)",
+  "description": "Full read/write access to Firebase Cloud Messaging resources. Deprecated. Use a Firebase Cloud Messaging API role and a Firebase Messaging Campaigns role instead.",
   "included_permissions": [
     "fcmdata.deliverydata.list",
     "firebase.clients.get",

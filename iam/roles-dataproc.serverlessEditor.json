@@ -8,9 +8,13 @@
     "cloudkms.keyHandles.list",
     "cloudkms.operations.get",
     "cloudkms.projects.showEffectiveAutokeyConfig",
+    "compute.networks.get",
+    "compute.networks.list",
     "compute.projects.get",
     "compute.regions.get",
     "compute.regions.list",
+    "compute.subnetworks.get",
+    "compute.subnetworks.list",
     "compute.zones.get",
     "compute.zones.list",
     "dataproc.batches.analyze",
@@ -55,7 +59,9 @@
     "dataprocrm.workloads.get",
     "dataprocrm.workloads.list",
     "resourcemanager.projects.get",
-    "resourcemanager.projects.list"
+    "resourcemanager.projects.list",
+    "serviceusage.services.get",
+    "serviceusage.services.list"
   ],
   "stage": "GA"
 }

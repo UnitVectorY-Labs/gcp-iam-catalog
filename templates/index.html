@@ -1,107 +1,345 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>GCP IAM Role and Permission Catalog - gcp-iam-catalog</title>
-    <link rel="stylesheet" href="./style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Browse and search all GCP IAM roles and permissions. Compare roles, find permissions, and explore the complete GCP IAM catalog with detailed descriptions and relationships.">
+    <title>GCP IAM Catalog — Google Cloud IAM roles and permissions</title>
+    <meta name="description" content="Explore, compare, and search every Google Cloud Platform IAM role and permission. Inspect expanded permission sets, trace granting roles, and discover least-privilege roles.">
+    {{template "head_assets" .}}
 </head>
 <body>
-    <!-- Navigation Bar -->
-    <div class="navbar">
-        <a href="index.html" class="active">gcp-iam-catalog</a>
-        <a href="roles.html">Roles</a>
-        <a href="permissions.html">Permissions</a>
-        <a href="search.html">Search</a>
-    </div>
+    {{template "header" .}}
 
-    <main>
-        <!-- Hero Section -->
-        <div class="home-hero">
-            <h1>GCP IAM Catalog</h1>
-            <p class="subtitle">Explore and compare Google Cloud Platform IAM roles and permissions</p>
-        </div>
+    <main class="page" id="main">
+        <section class="home-hero" aria-labelledby="hero-heading">
+            <div class="home-hero__copy">
+                <h1 id="hero-heading">Inspect every Google Cloud IAM role and permission.</h1>
+                <p class="uvy-lead">Map expanded permission sets across GCP services, trace which roles grant sensitive access, compare roles side by side, and narrow down least-privilege candidates.</p>
 
-        <!-- Stats Cards -->
-        <div class="home-stats">
-            <a href="roles.html" class="stat-card roles">
-                <div class="stat-number">{{.RoleCount | formatNumber}}</div>
-                <div class="stat-label">IAM Roles</div>
-            </a>
-            <a href="permissions.html" class="stat-card permissions">
-                <div class="stat-number">{{.PermissionCount | formatNumber}}</div>
-                <div class="stat-label">Permissions</div>
-            </a>
-        </div>
+                <form class="home-lookup" id="homeLookupForm" autocomplete="off" novalidate>
+                    <div class="uvy-field" style="margin-bottom:0">
+                        <label for="homeQuickSearch">Jump to any role or permission</label>
+                        <div class="permission-input-row">
+                            <input type="search" id="homeQuickSearch" class="uvy-input--mono" placeholder="e.g. roles/storage.objectViewer or storage.objects.get" aria-describedby="homeLookupError" aria-expanded="false" aria-controls="homeLookupSuggestions" aria-autocomplete="list">
+                            <button type="submit" class="uvy-button uvy-button--primary">Open</button>
+                        </div>
+                    </div>
+                    <div id="homeLookupSuggestions" class="suggestions-dropdown" role="listbox" aria-label="Matching roles and permissions"></div>
+                    <p id="homeLookupError" class="uvy-field-error filter-feedback" hidden>
+                        <svg class="icon icon-small" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-alert-circle"></use></svg>
+                        <span>No matching role or permission found. Choose an entry from the suggestions or browse the full directories below.</span>
+                    </p>
+                </form>
 
-        <!-- Navigation Cards -->
-        <div class="home-nav-cards">
-            <a href="roles.html" class="nav-card role-card">
-                <div class="nav-card-icon">🔐</div>
-                <h3>Browse Roles</h3>
-                <p>Explore all predefined GCP IAM roles and see what permissions each role includes. Search and filter to find the right role.</p>
-            </a>
-            <a href="permissions.html" class="nav-card permission-card">
-                <div class="nav-card-icon">🔑</div>
-                <h3>Browse Permissions</h3>
-                <p>Find which roles grant a specific permission. Understand the relationship between permissions and roles.</p>
-            </a>
-            <a href="search.html" class="nav-card search-card">
-                <div class="nav-card-icon">🧭</div>
-                <h3>Find Matching Roles</h3>
-                <p>Build include and exclude permission filters to identify IAM roles that fit the access profile you need.</p>
-            </a>
-        </div>
-
-        <!-- Features Section -->
-        <div class="home-features">
-            <h2>What can this site do for you?</h2>
-            <div class="feature-grid">
-                <div class="feature-item">
-                    <div class="feature-icon">📋</div>
-                    <div>
-                        <h4>Role-to-Permission Mapping</h4>
-                        <p>View all permissions included in each IAM role across GCP services. <a href="https://cloud.google.com/iam/docs/understanding-roles">Learn more</a></p>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">🔍</div>
-                    <div>
-                        <h4>Permission-to-Role Mapping</h4>
-                        <p>Identify which roles grant a specific permission. <a href="https://cloud.google.com/iam/docs/permissions-reference">Learn more</a></p>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">⚖️</div>
-                    <div>
-                        <h4>Side-by-Side Comparison</h4>
-                        <p>Compare any two roles or permissions to see what they share and what's unique to each.</p>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">🎯</div>
-                    <div>
-                        <h4>Least-Privilege Role Discovery</h4>
-                        <p>Narrow candidates by requiring specific permissions and filtering out roles that grant access outside your target scope.</p>
-                    </div>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">🔄</div>
-                    <div>
-                        <h4>Updated Daily</h4>
-                        <p>Data is <a href="https://github.com/UnitVectorY-Labs/gcp-iam-catalog/actions/workflows/gcp-iam-catalog-crawl.yml">automatically refreshed</a> from the GCP IAM API every day.</p>
-                    </div>
-                </div>
+                <p class="home-examples">
+                    <span class="uvy-label">Try:</span>
+                    <a href="roles/storage.objectViewer.html">roles/storage.objectViewer</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="roles/editor.html">roles/editor</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="permissions/storage.objects.get.html">storage.objects.get</a>
+                </p>
             </div>
-        </div>
 
-        <!-- Disclaimer -->
-        <div class="home-disclaimer">
-            <p>⚠️ This is an independent tool, not affiliated with or endorsed by Google.</p>
+            <aside class="uvy-panel home-snapshot" aria-labelledby="snapshot-heading">
+                <div class="uvy-panel__header">
+                    <h2 id="snapshot-heading">Catalog snapshot</h2>
+                    <span class="uvy-status uvy-status--ok">Updated daily</span>
+                </div>
+
+                <div class="home-snapshot__metrics">
+                    <a class="home-snapshot__metric" href="roles.html">
+                        <span class="home-snapshot__label with-icon">
+                            <svg class="icon icon-small icon-accent" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-shield-check"></use></svg>
+                            IAM roles
+                        </span>
+                        <span class="home-snapshot__value">{{.RoleCount | formatNumber}}</span>
+                    </a>
+                    <a class="home-snapshot__metric" href="permissions.html">
+                        <span class="home-snapshot__label with-icon">
+                            <svg class="icon icon-small icon-accent" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-key"></use></svg>
+                            Permissions
+                        </span>
+                        <span class="home-snapshot__value">{{.PermissionCount | formatNumber}}</span>
+                    </a>
+                </div>
+
+                <dl class="uvy-kv home-snapshot__kv">
+                    <div>
+                        <dt>Predefined roles</dt>
+                        <dd class="num">{{.PredefinedRoleCount | formatNumber}}</dd>
+                    </div>
+                    <div>
+                        <dt>Service agents</dt>
+                        <dd class="num">{{.ServiceAgentRoleCount | formatNumber}}</dd>
+                    </div>
+                    <div>
+                        <dt>Basic roles</dt>
+                        <dd class="num">{{.BasicRoleCount | formatNumber}}</dd>
+                    </div>
+                    <div>
+                        <dt>Data source</dt>
+                        <dd><a href="https://github.com/UnitVectorY-Labs/gcp-iam-catalog/actions/workflows/gcp-iam-catalog-crawl.yml">GCP IAM API crawl</a></dd>
+                    </div>
+                </dl>
+            </aside>
+        </section>
+
+        <section class="home-section" aria-labelledby="workflows-heading">
+            <h2 id="workflows-heading" class="uvy-label home-section__label">Explore the catalog</h2>
+            <div class="home-workflows">
+                <a class="home-workflow" href="roles.html">
+                    <div class="home-workflow__title with-icon">
+                        <svg class="icon icon-accent" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-shield-check"></use></svg>
+                        <span>Roles</span>
+                    </div>
+                    <p>Filter predefined, basic, and service agent roles by name or type, inspect every included permission, and spot deprecated grants.</p>
+                    <span class="home-workflow__cta with-icon">
+                        <span>Browse {{.RoleCount | formatNumber}} roles</span>
+                        <svg class="icon icon-small" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-chevron-right"></use></svg>
+                    </span>
+                </a>
+                <a class="home-workflow" href="permissions.html">
+                    <div class="home-workflow__title with-icon">
+                        <svg class="icon icon-accent" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-key"></use></svg>
+                        <span>Permissions</span>
+                    </div>
+                    <p>Look up any GCP permission to trace every IAM role that grants it, making it fast to audit blast radius and overly broad bindings.</p>
+                    <span class="home-workflow__cta with-icon">
+                        <span>Browse {{.PermissionCount | formatNumber}} permissions</span>
+                        <svg class="icon icon-small" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-chevron-right"></use></svg>
+                    </span>
+                </a>
+                <a class="home-workflow" href="search.html">
+                    <div class="home-workflow__title with-icon">
+                        <svg class="icon icon-accent" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-search"></use></svg>
+                        <span>Role finder</span>
+                    </div>
+                    <p>Combine permissions a role must include with permissions it must exclude to pinpoint least-privilege roles directly in your browser.</p>
+                    <span class="home-workflow__cta with-icon">
+                        <span>Open role finder</span>
+                        <svg class="icon icon-small" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-chevron-right"></use></svg>
+                    </span>
+                </a>
+            </div>
+        </section>
+
+        <section class="home-highlights" aria-label="Additional capabilities and documentation">
+            <div class="home-highlight">
+                <h2 class="with-icon">
+                    <svg class="icon icon-small icon-accent" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-arrows-diff"></use></svg>
+                    Side-by-side comparison
+                </h2>
+                <p>Open the Compare tab on any role or permission page to inspect shared grants alongside permissions unique to each side.</p>
+                <p class="home-highlight__links">
+                    <a href="roles/storage.objectViewer.html?compare=roles/storage.objectAdmin">Compare <code>roles/storage.objectViewer</code> vs. <code>roles/storage.objectAdmin</code></a>
+                </p>
+            </div>
+            <div class="home-highlight">
+                <h2 class="with-icon">
+                    <svg class="icon icon-small icon-muted" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-external-link"></use></svg>
+                    Google Cloud IAM references
+                </h2>
+                <p>Cross-check catalog entries against Google Cloud's official IAM guides for role concepts and permission definitions.</p>
+                <p class="home-highlight__links">
+                    <a href="https://cloud.google.com/iam/docs/understanding-roles">Understanding IAM roles</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="https://cloud.google.com/iam/docs/permissions-reference">Permissions reference</a>
+                </p>
+            </div>
+        </section>
+
+        <div class="uvy-alert home-disclaimer">
+            <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-info-circle"></use></svg>
+            <div><strong>Independent catalog:</strong> Maintained by UnitVectorY-Labs and not affiliated with or endorsed by Google.</div>
         </div>
     </main>
 
     {{template "footer" .}}
+
+    <script>
+        (function () {
+            const MAX_RESULTS = 20;
+            let rolesList = [];
+            let permissionsList = [];
+            let catalogLoaded = false;
+            let activeIndex = -1;
+            let currentMatches = [];
+
+            const form = document.getElementById('homeLookupForm');
+            const input = document.getElementById('homeQuickSearch');
+            const dropdown = document.getElementById('homeLookupSuggestions');
+            const errorEl = document.getElementById('homeLookupError');
+
+            function roleHref(name) {
+                return 'roles/' + name.replace(/^roles\//, '') + '.html';
+            }
+
+            function permissionHref(name) {
+                return 'permissions/' + name.split('/').map(encodeURIComponent).join('/') + '.html';
+            }
+
+            async function ensureCatalogLoaded() {
+                if (catalogLoaded) return;
+                catalogLoaded = true;
+                try {
+                    const [rolesRes, permsRes] = await Promise.all([
+                        fetch('roles-list.json'),
+                        fetch('permissions-list.json')
+                    ]);
+                    if (rolesRes.ok) rolesList = await rolesRes.json();
+                    if (permsRes.ok) permissionsList = await permsRes.json();
+                } catch (_) {
+                    catalogLoaded = false;
+                }
+            }
+
+            function setError(show) {
+                if (show) {
+                    input.setAttribute('aria-invalid', 'true');
+                    errorEl.hidden = false;
+                } else {
+                    input.removeAttribute('aria-invalid');
+                    errorEl.hidden = true;
+                }
+            }
+
+            function hideDropdown() {
+                dropdown.style.display = 'none';
+                input.setAttribute('aria-expanded', 'false');
+                activeIndex = -1;
+            }
+
+            function findMatches(rawQuery) {
+                const q = rawQuery.trim().toLowerCase();
+                if (!q) return [];
+
+                const exact = [];
+                const prefix = [];
+                const substr = [];
+
+                for (let i = 0; i < rolesList.length; i++) {
+                    const name = rolesList[i];
+                    const lower = name.toLowerCase();
+                    const shortLower = lower.replace(/^roles\//, '');
+                    if (lower === q || shortLower === q) {
+                        exact.push({ type: 'Role', name: name, href: roleHref(name) });
+                    } else if (lower.startsWith(q) || shortLower.startsWith(q)) {
+                        prefix.push({ type: 'Role', name: name, href: roleHref(name) });
+                    } else if (lower.includes(q)) {
+                        substr.push({ type: 'Role', name: name, href: roleHref(name) });
+                    }
+                }
+
+                for (let i = 0; i < permissionsList.length; i++) {
+                    const name = permissionsList[i];
+                    const lower = name.toLowerCase();
+                    if (lower === q) {
+                        exact.push({ type: 'Permission', name: name, href: permissionHref(name) });
+                    } else if (lower.startsWith(q)) {
+                        prefix.push({ type: 'Permission', name: name, href: permissionHref(name) });
+                    } else if (lower.includes(q)) {
+                        substr.push({ type: 'Permission', name: name, href: permissionHref(name) });
+                    }
+                }
+
+                return exact.concat(prefix, substr).slice(0, MAX_RESULTS);
+            }
+
+            function renderSuggestions(matches) {
+                currentMatches = matches;
+                activeIndex = -1;
+                dropdown.innerHTML = '';
+
+                if (matches.length === 0) {
+                    hideDropdown();
+                    return;
+                }
+
+                matches.forEach(function (item, idx) {
+                    const option = document.createElement('a');
+                    option.className = 'suggestion-item lookup-suggestion';
+                    option.href = item.href;
+                    option.setAttribute('role', 'option');
+                    option.setAttribute('aria-selected', 'false');
+                    option.dataset.index = String(idx);
+
+                    const nameSpan = document.createElement('span');
+                    nameSpan.className = 'lookup-suggestion__name';
+                    nameSpan.textContent = item.name;
+
+                    const badge = document.createElement('span');
+                    badge.className = 'uvy-badge';
+                    badge.textContent = item.type;
+
+                    option.appendChild(nameSpan);
+                    option.appendChild(badge);
+                    dropdown.appendChild(option);
+                });
+
+                dropdown.style.display = 'block';
+                input.setAttribute('aria-expanded', 'true');
+            }
+
+            function highlightIndex(nextIndex) {
+                const items = dropdown.querySelectorAll('.lookup-suggestion');
+                if (items.length === 0) return;
+                if (nextIndex < 0) nextIndex = items.length - 1;
+                if (nextIndex >= items.length) nextIndex = 0;
+                activeIndex = nextIndex;
+                items.forEach(function (el, idx) {
+                    const isActive = idx === activeIndex;
+                    el.setAttribute('aria-selected', String(isActive));
+                    el.classList.toggle('is-active', isActive);
+                    if (isActive) el.scrollIntoView({ block: 'nearest' });
+                });
+            }
+
+            input.addEventListener('focus', function () {
+                ensureCatalogLoaded();
+            });
+
+            input.addEventListener('input', async function () {
+                setError(false);
+                await ensureCatalogLoaded();
+                renderSuggestions(findMatches(input.value));
+            });
+
+            input.addEventListener('keydown', function (e) {
+                if (dropdown.style.display === 'block' && currentMatches.length > 0) {
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        highlightIndex(activeIndex + 1);
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        highlightIndex(activeIndex - 1);
+                    } else if (e.key === 'Escape') {
+                        hideDropdown();
+                    }
+                }
+            });
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                await ensureCatalogLoaded();
+                const matches = currentMatches.length > 0 ? currentMatches : findMatches(input.value);
+                if (matches.length === 0) {
+                    setError(true);
+                    input.focus();
+                    return;
+                }
+                const target = activeIndex >= 0 && matches[activeIndex] ? matches[activeIndex] : matches[0];
+                window.location.href = target.href;
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('.home-lookup')) {
+                    hideDropdown();
+                }
+            });
+
+            document.addEventListener('DOMContentLoaded', ensureCatalogLoaded);
+        })();
+    </script>
 </body>
 </html>

@@ -5,7 +5,9 @@
   "included_permissions": [
     "alloydb.clusters.create",
     "alloydb.clusters.get",
+    "alloydb.clusters.getBackupDr",
     "alloydb.clusters.list",
+    "alloydb.clusters.updateBackupDr",
     "alloydb.instances.create",
     "alloydb.instances.get",
     "alloydb.instances.list",
@@ -21,6 +23,7 @@
     "backupdr.backupPlans.useForAlloydbCluster",
     "backupdr.backupVaults.get",
     "backupdr.backupVaults.list",
+    "backupdr.bvbackups.fetchForAlloydbCluster",
     "backupdr.bvbackups.useReadOnlyForAlloydbCluster",
     "backupdr.bvdataSources.useReadOnlyForAlloydbCluster",
     "backupdr.dataSourceReferences.fetchForAlloydbCluster",

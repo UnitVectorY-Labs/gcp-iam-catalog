@@ -6,6 +6,7 @@
     "developerconnect.connections.get",
     "developerconnect.connections.httpProxyRead",
     "developerconnect.connections.httpProxyWrite",
+    "developerconnect.connections.use",
     "developerconnect.gitRepositoryLinks.get",
     "developerconnect.operations.get"
   ],

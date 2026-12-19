@@ -6,7 +6,8 @@
     "agentidentity.authProviders.get",
     "agentidentity.authProviders.list",
     "aiplatform.agents.create",
-    "aiplatform.agents.list"
+    "aiplatform.agents.list",
+    "aiplatform.agents.search"
   ],
   "stage": "BETA"
 }

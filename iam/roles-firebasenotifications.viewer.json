@@ -1,7 +1,7 @@
 {
   "name": "roles/firebasenotifications.viewer",
-  "title": "Firebase Cloud Messaging Viewer",
-  "description": "Read-only access to Firebase Cloud Messaging resources.",
+  "title": "Firebase Cloud Messaging Viewer (Deprecated)",
+  "description": "Read-only access to Firebase Cloud Messaging resources. Deprecated. Use a Firebase Cloud Messaging API role and a Firebase Messaging Campaigns role instead.",
   "included_permissions": [
     "fcmdata.deliverydata.list",
     "firebase.clients.get",
