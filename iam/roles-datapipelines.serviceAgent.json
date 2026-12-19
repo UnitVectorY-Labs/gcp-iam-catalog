@@ -1,7 +1,7 @@
 {
   "name": "roles/datapipelines.serviceAgent",
   "title": "Datapipelines Service Agent",
-  "description": "Gives Datapipelines service permissions to create Dataflow \u0026 Cloud Scheduler jobs in the user project.",
+  "description": "Gives Datapipelines service permissions to create Dataflow & Cloud Scheduler jobs in the user project.",
   "included_permissions": [
     "appengine.applications.get",
     "bigquery.tables.get",

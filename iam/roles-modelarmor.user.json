@@ -1,7 +1,7 @@
 {
   "name": "roles/modelarmor.user",
   "title": "Model Armor User",
-  "description": "Grants access to sanitize APIs for templates, to use and test topics, and to use Model Armor Callout service. Intended for users \u0026 applications which plan to use a template, topic, or callout service for sanitization.",
+  "description": "Grants access to sanitize APIs for templates, to use and test topics, and to use Model Armor Callout service. Intended for users & applications which plan to use a template, topic, or callout service for sanitization.",
   "included_permissions": [
     "modelarmor.callouts.invoke",
     "modelarmor.locations.get",

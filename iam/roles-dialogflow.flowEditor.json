@@ -1,7 +1,7 @@
 {
   "name": "roles/dialogflow.flowEditor",
   "title": "Dialogflow Flow editor",
-  "description": "Can read \u0026 update flow and its sub-resources.",
+  "description": "Can read & update flow and its sub-resources.",
   "included_permissions": [
     "dialogflow.flows.get",
     "dialogflow.flows.list",

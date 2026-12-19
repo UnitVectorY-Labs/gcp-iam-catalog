@@ -1,7 +1,7 @@
 {
   "name": "roles/dialogflow.webhookAdmin",
   "title": "Dialogflow Webhook Admin",
-  "description": "Can read \u0026 write webhooks.",
+  "description": "Can read & write webhooks.",
   "included_permissions": [
     "dialogflow.webhooks.create",
     "dialogflow.webhooks.delete",

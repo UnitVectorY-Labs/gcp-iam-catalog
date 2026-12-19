@@ -1,7 +1,7 @@
 {
   "name": "roles/dialogflow.admin",
   "title": "Dialogflow API Admin",
-  "description": "Can query for intent; read \u0026 write session properties; read \u0026 write agent properties.",
+  "description": "Can query for intent; read & write session properties; read & write agent properties.",
   "included_permissions": [
     "dialogflow.agents.create",
     "dialogflow.agents.delete",

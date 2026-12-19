@@ -1,7 +1,7 @@
 {
   "name": "roles/dialogflow.environmentEditor",
   "title": "Dialogflow Environment editor",
-  "description": "Can read \u0026 update environment and its sub-resources.",
+  "description": "Can read & update environment and its sub-resources.",
   "included_permissions": [
     "dialogflow.deployments.get",
     "dialogflow.deployments.list",

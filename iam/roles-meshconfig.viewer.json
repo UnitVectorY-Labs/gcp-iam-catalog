@@ -2,6 +2,6 @@
   "name": "roles/meshconfig.viewer",
   "title": "Mesh Config Viewer",
   "description": "Read access to mesh configuration",
-  "included_permissions": null,
+  "included_permissions": [],
   "stage": "BETA"
 }

@@ -2,6 +2,6 @@
   "name": "roles/visionai.retailendpointEditor",
   "title": "Vision AI RetailEndpoint Editor",
   "description": "Access to read and write Vision AI RetailEndpoints.",
-  "included_permissions": null,
+  "included_permissions": [],
   "stage": "BETA"
 }

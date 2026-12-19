@@ -1,7 +1,7 @@
 {
   "name": "roles/dialogflow.intentAdmin",
   "title": "Dialogflow Intent Admin",
-  "description": "Can read \u0026 write intents.",
+  "description": "Can read & write intents.",
   "included_permissions": [
     "dialogflow.intents.create",
     "dialogflow.intents.delete",

@@ -1,6 +1,6 @@
 {
   "name": "roles/networkconnectivity.hubAdmin",
-  "title": "Hub \u0026 Spoke Admin",
+  "title": "Hub & Spoke Admin",
   "description": "Enables full access to hub and spoke resources",
   "included_permissions": [
     "networkconnectivity.gatewayAdvertisedRoutes.create",

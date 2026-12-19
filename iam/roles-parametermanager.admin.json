@@ -1,7 +1,7 @@
 {
   "name": "roles/parametermanager.admin",
   "title": "Parameter Manager Admin",
-  "description": "Grants full access to all Parameter Manager resources. Intended for project admins \u0026 owners who need to perform all administrative tasks.",
+  "description": "Grants full access to all Parameter Manager resources. Intended for project admins & owners who need to perform all administrative tasks.",
   "included_permissions": [
     "cloudkms.keyHandles.create",
     "cloudkms.keyHandles.get",

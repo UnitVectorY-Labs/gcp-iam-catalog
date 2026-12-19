@@ -1,6 +1,6 @@
 {
   "name": "roles/networkconnectivity.hubViewer",
-  "title": "Hub \u0026 Spoke Viewer",
+  "title": "Hub & Spoke Viewer",
   "description": "Enables read-only access to hub and spoke resources",
   "included_permissions": [
     "networkconnectivity.gatewayAdvertisedRoutes.get",

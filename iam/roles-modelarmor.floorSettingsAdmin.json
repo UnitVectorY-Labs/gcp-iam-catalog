@@ -1,7 +1,7 @@
 {
   "name": "roles/modelarmor.floorSettingsAdmin",
   "title": "Model Armor Floor Setting Admin",
-  "description": "Grants full access to all Model Armor Floor Setting resources. Intended for administrators \u0026 owners.",
+  "description": "Grants full access to all Model Armor Floor Setting resources. Intended for administrators & owners.",
   "included_permissions": [
     "modelarmor.floorSettings.computeEffectiveFloorSetting",
     "modelarmor.floorSettings.get",

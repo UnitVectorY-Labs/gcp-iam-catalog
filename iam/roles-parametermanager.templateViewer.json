@@ -1,7 +1,7 @@
 {
   "name": "roles/parametermanager.templateViewer",
   "title": "Parameter Manager Template Viewer",
-  "description": "Grants read access to Parameter Manager Template \u0026 TemplateVersion resources. Intended for users \u0026 applications that need to perform read/list operations on Templates and TemplateVersions only.",
+  "description": "Grants read access to Parameter Manager Template & TemplateVersion resources. Intended for users & applications that need to perform read/list operations on Templates and TemplateVersions only.",
   "included_permissions": [
     "parametermanager.locations.get",
     "parametermanager.locations.list",

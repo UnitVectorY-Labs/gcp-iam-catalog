@@ -1,6 +1,6 @@
 {
   "name": "roles/artifactregistry.containerRegistryMigrationAdmin",
-  "title": "Container Registry -\u003e Artifact Registry Migration Admin",
+  "title": "Container Registry -> Artifact Registry Migration Admin",
   "description": "Access to run migration tooling to migrate from Container Registry to Artifact Registry",
   "included_permissions": [
     "artifactregistry.projectsettings.get",

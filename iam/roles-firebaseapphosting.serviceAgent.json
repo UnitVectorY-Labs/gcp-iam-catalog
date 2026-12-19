@@ -1,7 +1,7 @@
 {
   "name": "roles/firebaseapphosting.serviceAgent",
   "title": "Firebase App Hosting Service Agent",
-  "description": "Gives Firebase App Hosting access to resource for Building \u0026 Deploying Backends.",
+  "description": "Gives Firebase App Hosting access to resource for Building & Deploying Backends.",
   "included_permissions": [
     "artifactregistry.dockerimages.get",
     "artifactregistry.dockerimages.list",

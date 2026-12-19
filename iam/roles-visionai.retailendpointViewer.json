@@ -2,6 +2,6 @@
   "name": "roles/visionai.retailendpointViewer",
   "title": "Vision AI RetailEndpoint Viewer",
   "description": "Access to read Vision AI RetailEndpoints.",
-  "included_permissions": null,
+  "included_permissions": [],
   "stage": "BETA"
 }

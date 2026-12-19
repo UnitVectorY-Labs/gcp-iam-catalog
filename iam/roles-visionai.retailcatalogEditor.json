@@ -2,6 +2,6 @@
   "name": "roles/visionai.retailcatalogEditor",
   "title": "Vision AI RetailCatalog Editor",
   "description": "Access to read and write Vision AI RetailCatalogs.",
-  "included_permissions": null,
+  "included_permissions": [],
   "stage": "BETA"
 }

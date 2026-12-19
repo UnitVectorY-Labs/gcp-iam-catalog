@@ -1,7 +1,7 @@
 {
   "name": "roles/modelarmor.admin",
   "title": "Model Armor Admin",
-  "description": "Grants full access to all modelarmor resources. Intended for administrators \u0026 owners.",
+  "description": "Grants full access to all modelarmor resources. Intended for administrators & owners.",
   "included_permissions": [
     "modelarmor.callouts.invoke",
     "modelarmor.locations.get",
